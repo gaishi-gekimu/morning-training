@@ -723,10 +723,10 @@ const ALL_WEEKS = [
     week: 27,
     theme: 'カオスプッシュアップ',
     rounds: 5,
-    intervalSec: 5,
+    intervalSec: 10,
     noRest: true,
     exercises: [
-      { name:'カオスプッシュアップ', sub:'1回ごとに肩・膝・足首タッチを混ぜて10回・胸筋＋体幹', count:10, unit:'回', metro:1.5, firstMetro:2.5, dur:16 },
+      { name:'カオスプッシュアップ', sub:'1回ごとに肩・膝・足首タッチを混ぜて10回・胸筋＋体幹', count:10, unit:'回', metro:2.0, lateMetro:2.5, firstMetro:2.5, dur:22 },
     ]
   },
 ];
@@ -1113,7 +1113,13 @@ function scheduleMetro() {
         }, metroIntervalSec * 1000);
       }
     }, Math.max(0, (schedTime - audioCtx.currentTime) * 1000));
-    metroNextTime += metroIntervalSec;
+    // lateMetro: 後半（残り半分以下）で間隔を切り替える
+    const curExObj = EXERCISES[curEx];
+    if (curExObj && curExObj.lateMetro && metroRepCount <= curExObj.count / 2) {
+      metroNextTime += curExObj.lateMetro;
+    } else {
+      metroNextTime += metroIntervalSec;
+    }
   }
   metroRAF = requestAnimationFrame(scheduleMetro);
 }
