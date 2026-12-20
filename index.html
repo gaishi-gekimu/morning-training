@@ -755,6 +755,19 @@ const ALL_WEEKS = [
       { name:'カーフレイズ',           sub:'かかとを高く上げ下げ・ふくらはぎ',             count:40, unit:'秒', dur:40 },
     ]
   },
+  {
+    week: 31,
+    theme: 'スクワット50回チャレンジ',
+    rounds: 1,
+    intervalSec: 5,
+    exercises: [
+      { name:'ノーマルスクワット',       sub:'肩幅で深くしゃがむ・太もも前＋お尻',               count:10, unit:'回', metro:2, dur:20 },
+      { name:'ワイドスクワット',         sub:'足を大きく開いてつま先を外へ・内もも＋お尻',       count:10, unit:'回', metro:2, dur:20 },
+      { name:'スプリットスクワット',     sub:'前後に足を開いて左右5回ずつ・お尻＋裏もも',         count:10, unit:'回', metro:2, dur:20 },
+      { name:'スクワット＋カーフレイズ', sub:'立つときにかかとも上げる・太もも＋ふくらはぎ',     count:10, unit:'回', metro:2, dur:20 },
+      { name:'パルススクワット',         sub:'低い位置で小刻みに上下・太ももを追い込む',         count:20, unit:'秒', dur:20 },
+    ]
+  },
 ];
 const REST_DUR = 30;
 
@@ -1080,6 +1093,7 @@ function scheduleMetro() {
           ex.name.includes('膝上げリバースランジ') ||
           ex.name.includes('サイドプランク') ||
           ex.name.includes('ブルガリアンスクワット') ||
+          ex.name.includes('スプリットスクワット') ||
           ex.name.includes('ピストルスクワット') ||
           ex.name.includes('コサックスクワット') ||
           ex.name.includes('ウッドチョッパー') ||
