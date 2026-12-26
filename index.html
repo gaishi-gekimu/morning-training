@@ -782,7 +782,7 @@ const ALL_WEEKS = [
       { name:'ショルダータップ腕立て', sub:'反対の肩にタッチ・左右合計10回・胸、肩、体幹', count:10, unit:'回', metro:2, dur:20 },
       { name:'スローネガティブ腕立て', sub:'3秒かけて下ろす・胸、二の腕', count:10, unit:'回', metro:3, dur:30 },
       { name:'スタッガード腕立て', sub:'片手を前、片手を後ろ・左右各5回・胸、二の腕、体幹', count:10, unit:'回', metro:2, dur:20 },
-      { name:'ヒンドゥープッシュアップ', sub:'腰を引いて胸を滑らせ前へ・胸、肩', count:10, unit:'回', metro:2, dur:20 },
+      { name:'ヒンドゥープッシュアップ', sub:'腰を引いて胸を滑らせ前へ・胸、肩', count:10, unit:'回', metro:2.5, dur:25 },
       { name:'腕立て＋ダウンドッグ', sub:'腕立て後にお尻を高く・胸、肩、体幹', count:10, unit:'回', metro:2, dur:20 },
     ]
   },
@@ -1069,13 +1069,13 @@ function beep({ freq=880, dur=0.12, type='sine', gain=0.5, delay=0 }) {
 }
 
 function playStart() {
-  if (audioCtx.state==='suspended') audioCtx.resume();
+  if (audioCtx.state !== 'running') audioCtx.resume().catch(()=>{});
   [523,659,784,1047].forEach((f,i) => beep({ freq:f, dur:0.22, gain:0.85, delay:i*0.1 }));
 }
 
 // スタート前カウントダウン音
 function playStartBeep(n) {
-  if (audioCtx.state==='suspended') audioCtx.resume();
+  if (audioCtx.state !== 'running') audioCtx.resume().catch(()=>{});
   if (n > 0) beep({ freq:660, dur:0.12, gain:0.9 });
   else { beep({ freq:880, dur:0.6, gain:1.0 }); beep({ freq:1100, dur:0.5, gain:0.5, delay:0.05 }); }
 }
@@ -1083,14 +1083,14 @@ function playStartBeep(n) {
 // バードドッグ左右交代音（高め2連打）
 function playSwitchBeep() {
   if (!soundOn) return;
-  if (audioCtx.state === 'suspended') audioCtx.resume();
+  if (audioCtx.state !== 'running') audioCtx.resume().catch(()=>{});
   beep({ freq:1200, dur:0.09, gain:1.0 });
   beep({ freq:1200, dur:0.09, gain:1.0, delay:0.12 });
 }
 
 // 種目終了3秒前カウントダウン音（ぷ・ぷ・ぷ・ぷー）
 function playEndBeep(n) {
-  if (audioCtx.state==='suspended') audioCtx.resume();
+  if (audioCtx.state !== 'running') audioCtx.resume().catch(()=>{});
   if (n > 0) {
     beep({ freq:750, dur:0.11, gain:0.9 });
   } else {
@@ -1101,13 +1101,13 @@ function playEndBeep(n) {
 }
 
 function playFinale() {
-  if (audioCtx.state==='suspended') audioCtx.resume();
+  if (audioCtx.state !== 'running') audioCtx.resume().catch(()=>{});
   [523,659,784,880,1047].forEach((f,i) => beep({ freq:f, dur:0.28, gain:0.85, delay:i*0.12 }));
 }
 
 // メトロノーム音（ピッ）
 function playMetro(isFirst) {
-  if (audioCtx.state==='suspended') audioCtx.resume();
+  if (audioCtx.state !== 'running') audioCtx.resume().catch(()=>{});
   // 最初の1回だけ少し高め（動き出しのアクセント）
   beep({ freq: isFirst ? 1000 : 800, dur:0.07, gain:0.75 });
 }
@@ -1243,7 +1243,7 @@ function scheduleMetro() {
 
 function startMetro(intervalSec, repCount, firstIntervalSec) {
   stopMetro();
-  if (audioCtx.state === 'suspended') audioCtx.resume();
+  if (audioCtx.state !== 'running') audioCtx.resume().catch(()=>{});
   metroIntervalSec = intervalSec;
   metroFirstIntervalSec = 0;
   metroIsFirst = false;
@@ -1260,7 +1260,7 @@ function stopMetro() {
 
 // ── スタート前カウントダウン（3・2・1・GO）──
 function runStartCountdown(cb) {
-  if (audioCtx.state==='suspended') audioCtx.resume();
+  if (audioCtx.state !== 'running') audioCtx.resume().catch(()=>{});
   let n = 3;
   document.getElementById('timerNum').textContent  = n;
   document.getElementById('timerLabel').textContent = 'GET READY';
@@ -1702,12 +1702,12 @@ function walkSave() {
 }
 
 function playWalkFast() {
-  if (audioCtx.state === 'suspended') audioCtx.resume();
+  if (audioCtx.state !== 'running') audioCtx.resume().catch(()=>{});
   [784, 988, 1175].forEach((f,i) => beep({ freq:f, dur:0.1, gain:0.9, delay:i*0.11 }));
   beep({ freq:1568, dur:0.5, gain:1.0, delay:0.36 });
 }
 function playWalkSlow() {
-  if (audioCtx.state === 'suspended') audioCtx.resume();
+  if (audioCtx.state !== 'running') audioCtx.resume().catch(()=>{});
   [1175, 988, 784].forEach((f,i) => beep({ freq:f, dur:0.1, gain:0.9, delay:i*0.11 }));
   beep({ freq:587, dur:0.55, gain:1.0, delay:0.36, type:'triangle' });
 }
@@ -1742,7 +1742,7 @@ function walkRenderTime(sec) {
 }
 
 function walkTick() {
-  if (audioCtx.state === 'suspended') audioCtx.resume().catch(()=>{});
+  if (audioCtx.state !== 'running') audioCtx.resume().catch(()=>{});
   const now = Date.now();
   let moved = false;
   while (walkPhaseEnd <= now) {
@@ -1778,7 +1778,7 @@ function walkFinish() {
 }
 
 function walkToggle() {
-  if (audioCtx.state === 'suspended') audioCtx.resume();
+  if (audioCtx.state !== 'running') audioCtx.resume().catch(()=>{});
   if (walkFinished) walkReset();
   if (!walkRunning) {
     if (!walkStarted) {
@@ -1834,7 +1834,7 @@ function closeWalk(force) {
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && walkRunning) {
     requestWakeLock();
-    if (audioCtx.state === 'suspended') audioCtx.resume().catch(()=>{});
+    if (audioCtx.state !== 'running') audioCtx.resume().catch(()=>{});
   }
 });
 
