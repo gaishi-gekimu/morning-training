@@ -794,8 +794,8 @@ const ALL_WEEKS = [
     exercises: [
       { name:'クランチ', sub:'肩甲骨が浮くまで・腹直筋', count:10, unit:'回', metro:1.8, dur:18 },
       { name:'レッグレイズ', sub:'腰を床につけて脚を上下・下腹部', count:10, unit:'回', metro:2.5, dur:25 },
-      { name:'バイシクルクランチ', sub:'肘と膝を交互に・左右合計10回・腹直筋、脇腹', count:10, unit:'回', metro:1.8, dur:18 },
-      { name:'リバースクランチ', sub:'膝を胸へ引き寄せる・腹直筋', count:10, unit:'回', metro:1.8, dur:18 },
+      { name:'バイシクルクランチ', sub:'肘と膝を交互に・左右合計10回・腹直筋、脇腹', count:10, unit:'回', metro:0.9, dur:9 },
+      { name:'リバースクランチ', sub:'膝を胸へ引き寄せる・腹直筋', count:10, unit:'回', metro:3.6, dur:36 },
       { name:'ロシアンツイスト', sub:'上体を傾けて左右にひねる・左右合計10回・脇腹', count:10, unit:'回', metro:1.8, dur:18 },
       { name:'Vシットアップ', sub:'上体と脚を同時にV字・腹直筋、体幹', count:10, unit:'回', metro:2.5, dur:25 },
       { name:'マウンテンクライマー', sub:'膝を交互に胸へ・左右合計10回・腹筋、体幹、肩', count:10, unit:'回', metro:1.3, dur:13 },
@@ -945,6 +945,8 @@ function buildList() {
     el.className = 'ex-item' + (i===0?' active':'');
     el.id = `exItem${i}`;
     el.innerHTML = `<div class="ex-item-num">${i+1}</div><div class="ex-item-name">${ex.name}</div><div class="ex-item-detail">${ex.sets ? `${ex.setDur}秒×${ex.sets}回` : ex.count+ex.unit}</div><div class="checkmark" id="check${i}"></div>`;
+    el.style.cursor = 'pointer';
+    el.addEventListener('click', () => jumpToEx(i));
     list.appendChild(el);
     const dot = document.createElement('div');
     dot.className = 'circuit-dot' + (i===0?' active':'');
@@ -957,6 +959,24 @@ function buildList() {
   document.getElementById('currentExSub').textContent   = ex0.sub;
   document.getElementById('currentExCount').textContent = ex0.count;
   document.getElementById('currentExUnit').textContent  = ex0.unit;
+}
+
+// 種目リストをタップして、その種目から開始（停止中・開始前のみ）
+function jumpToEx(i) {
+  if (running || isRest) return;
+  stopMetro();
+  curEx = i;
+  pulseSet = 0; isPulseRest = false;
+  const ex = EXERCISES[i];
+  timeLeft = ex.sets ? ex.setDur : ex.dur;
+  metroRepCount = ex.count;
+  updateCurrentEx();
+  EXERCISES.forEach((_, k) => { if (k >= i) document.getElementById(`check${k}`).textContent = ''; });
+  if (startTimestamp) {
+    document.getElementById('timerNum').textContent = ex.metro ? ex.count : timeLeft;
+    document.getElementById('timerLabel').textContent = ex.metro ? 'REPS' : (ex.sets ? `SET 1/${ex.sets}` : 'SEC');
+    setRing(1, 'exercise');
+  }
 }
 
 function updateCurrentEx() {
@@ -1528,8 +1548,9 @@ function toggleStart() {
       // ポーズ後再開：残り秒数からそのまま再開
       const ex = EXERCISES[curEx];
       if (!isRest && ex && ex.metro) {
-        // 回数制：metroを再起動
-        startMetro(ex.metro, timeLeft);
+        // 回数制：残り回数からmetroを再起動（0以下・上限超えは安全側に補正）
+        const rem = (metroRepCount > 0 && metroRepCount <= ex.count) ? metroRepCount : ex.count;
+        startMetro(ex.metro, rem);
       } else {
         // 秒数制・パルス：tickを再起動
         timer = setInterval(tick, 1000);
