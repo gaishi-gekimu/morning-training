@@ -783,7 +783,7 @@ const ALL_WEEKS = [
       { name:'スローネガティブ腕立て', sub:'3秒かけて下ろす・胸、二の腕', count:10, unit:'回', metro:3, dur:30 },
       { name:'スタッガード腕立て', sub:'片手を前、片手を後ろ・左右各5回・胸、二の腕、体幹', count:10, unit:'回', metro:2, dur:20 },
       { name:'ヒンドゥープッシュアップ', sub:'腰を引いて胸を滑らせ前へ・胸、肩', count:10, unit:'回', metro:2.5, dur:25 },
-      { name:'腕立て＋ダウンドッグ', sub:'腕立て後にお尻を高く・胸、肩、体幹', count:10, unit:'回', metro:2, dur:20 },
+      { name:'腕立て＋ダウンドッグ', sub:'腕立て後にお尻を高く・胸、肩、体幹', count:10, unit:'回', metro:2.5, dur:25 },
     ]
   },
   {
@@ -796,10 +796,10 @@ const ALL_WEEKS = [
       { name:'レッグレイズ', sub:'腰を床につけて脚を上下・下腹部', count:10, unit:'回', metro:2.5, dur:25 },
       { name:'バイシクルクランチ', sub:'肘と膝を交互に・左右合計10回・腹直筋、脇腹', count:10, unit:'回', metro:0.9, dur:9 },
       { name:'リバースクランチ', sub:'膝を胸へ引き寄せる・腹直筋', count:10, unit:'回', metro:3.6, dur:36 },
-      { name:'ロシアンツイスト', sub:'上体を傾けて左右にひねる・左右合計10回・脇腹', count:10, unit:'回', metro:1.8, dur:18 },
-      { name:'Vシットアップ', sub:'上体と脚を同時にV字・腹直筋、体幹', count:10, unit:'回', metro:2.5, dur:25 },
-      { name:'マウンテンクライマー', sub:'膝を交互に胸へ・左右合計10回・腹筋、体幹、肩', count:10, unit:'回', metro:1.3, dur:13 },
-      { name:'ヒールタッチ', sub:'かかとを交互にタッチ・左右合計10回・脇腹', count:10, unit:'回', metro:1.8, dur:18 },
+      { name:'ロシアンツイスト', sub:'上体を傾けて左右にひねる・左右合計10回・脇腹', count:10, unit:'回', metro:1, dur:10 },
+      { name:'Vシットアップ', sub:'上体と脚を同時にV字・腹直筋、体幹', count:10, unit:'回', metro:1.8, dur:18 },
+      { name:'マウンテンクライマー', sub:'膝を交互に胸へ・腹筋、体幹、肩', count:15, unit:'秒', dur:15 },
+      { name:'ヒールタッチ', sub:'かかとを交互にタッチ・左右合計10回・脇腹', count:10, unit:'回', metro:1, dur:10 },
       { name:'デッドバグ', sub:'対角の手足を交互に伸ばす・左右合計10回・腹横筋、体幹', count:10, unit:'回', metro:2.5, dur:25 },
       { name:'プランクショルダータップ', sub:'肩を交互にタッチ・左右合計10回・腹筋、体幹、肩', count:10, unit:'回', metro:1.8, dur:18 },
     ]
@@ -815,10 +815,48 @@ const ALL_WEEKS = [
       { name:'ナロースクワット', sub:'腰幅でしゃがむ・太もも前', count:10, unit:'回', metro:2, dur:20 },
       { name:'スロースクワット', sub:'3秒かけてしゃがむ・太もも、お尻', count:10, unit:'回', metro:4, dur:40 },
       { name:'パルススクワット', sub:'低い位置で小刻みに・太ももを追い込む', count:20, unit:'秒', dur:20 },
-      { name:'バックランジ', sub:'片足を後ろに引く・左右各5回・お尻、太もも', count:10, unit:'回', metro:3, dur:30 },
-      { name:'サイドランジ', sub:'横に踏み出す・左右各5回・内もも、お尻', count:10, unit:'回', metro:3, dur:30 },
-      { name:'カーフレイズ', sub:'かかとを上げてゆっくり戻す・ふくらはぎ', count:10, unit:'回', metro:2, dur:20 },
+      { name:'バックランジ', sub:'片足を後ろに引く・左右交互・お尻、太もも', count:10, unit:'回', metro:3, dur:30 },
+      { name:'サイドランジ', sub:'横に踏み出す・左右交互・内もも、お尻', count:10, unit:'回', metro:3, dur:30 },
+      { name:'スクワット＋カーフレイズ', sub:'立ち上がるときにかかとも上げる・太もも、ふくらはぎ', count:10, unit:'回', metro:2, dur:20 },
       { name:'グルートブリッジ', sub:'お尻を持ち上げて一瞬止める・お尻、太もも裏', count:10, unit:'回', metro:3, dur:30 },
+      { name:'スクワット＋ニーアップ', sub:'立ち上がって片膝を上げる・左右合計10回・太もも、お尻、腹筋', count:10, unit:'回', metro:3, dur:30 },
+    ]
+  },
+  {
+    week: 32,
+    theme: 'サイタマトレ 300回 一気版',
+    rounds: 1,
+    intervalSec: 5,
+    exercises: [
+      { name:'ノーマル腕立て', sub:'肩幅より少し広く・胸、二の腕、肩', count:10, unit:'回', metro:1.5, dur:15 },
+      { name:'クランチ', sub:'肩甲骨が浮くまで・腹直筋', count:10, unit:'回', metro:1.8, dur:18 },
+      { name:'ノーマルスクワット', sub:'肩幅でしゃがむ・太もも、お尻', count:10, unit:'回', metro:2, dur:20 },
+      { name:'ワイド腕立て', sub:'手を広くつく・胸の外側、肩', count:10, unit:'回', metro:1.5, dur:15 },
+      { name:'レッグレイズ', sub:'腰を床につけて脚を上下・下腹部', count:10, unit:'回', metro:2.5, dur:25 },
+      { name:'ワイドスクワット', sub:'つま先を外へ・内もも、お尻', count:10, unit:'回', metro:2, dur:20 },
+      { name:'ダイヤモンド腕立て', sub:'両手でひし形・二の腕、胸', count:10, unit:'回', metro:1.5, dur:15 },
+      { name:'バイシクルクランチ', sub:'肘と膝を交互に・左右合計10回・腹直筋、脇腹', count:10, unit:'回', metro:0.9, dur:9 },
+      { name:'ナロースクワット', sub:'腰幅でしゃがむ・太もも前', count:10, unit:'回', metro:2, dur:20 },
+      { name:'パイクプッシュアップ', sub:'お尻を高く逆V字・肩、二の腕', count:10, unit:'回', metro:1.5, dur:15 },
+      { name:'リバースクランチ', sub:'膝を胸へ引き寄せる・腹直筋', count:10, unit:'回', metro:3.6, dur:36 },
+      { name:'スロースクワット', sub:'3秒かけてしゃがむ・太もも、お尻', count:10, unit:'回', metro:4, dur:40 },
+      { name:'スパイダーマン腕立て', sub:'膝を同じ側の肘へ・左右合計10回・胸、脇腹、体幹', count:10, unit:'回', metro:2, dur:20 },
+      { name:'ロシアンツイスト', sub:'上体を傾けて左右にひねる・左右合計10回・脇腹', count:10, unit:'回', metro:1, dur:10 },
+      { name:'パルススクワット', sub:'低い位置で小刻みに・太ももを追い込む', count:20, unit:'秒', dur:20 },
+      { name:'ショルダータップ腕立て', sub:'反対の肩にタッチ・左右合計10回・胸、肩、体幹', count:10, unit:'回', metro:2, dur:20 },
+      { name:'Vシットアップ', sub:'上体と脚を同時にV字・腹直筋、体幹', count:10, unit:'回', metro:1.8, dur:18 },
+      { name:'ツイストスクワット', sub:'しゃがんだときに上体を左右交互にひねる・太もも、お尻、脇腹', count:10, unit:'回', metro:2, dur:20 },
+      { name:'スローネガティブ腕立て', sub:'3秒かけて下ろす・胸、二の腕', count:10, unit:'回', metro:3, dur:30 },
+      { name:'ロールアップ', sub:'腕を頭上に伸ばし、背骨を丸めて前屈まで起き上がる・腹直筋全体', count:10, unit:'回', metro:2.5, dur:25 },
+      { name:'サイドランジ', sub:'横に踏み出す・左右交互・内もも、お尻', count:10, unit:'回', metro:3, dur:30 },
+      { name:'スタッガード腕立て', sub:'片手を前、片手を後ろ・左右各5回・胸、二の腕、体幹', count:10, unit:'回', metro:2, dur:20 },
+      { name:'ヒールタッチ', sub:'かかとを交互にタッチ・左右合計10回・脇腹', count:10, unit:'回', metro:1, dur:10 },
+      { name:'スクワット＋カーフレイズ', sub:'立ち上がるときにかかとも上げる・太もも、ふくらはぎ', count:10, unit:'回', metro:2, dur:20 },
+      { name:'ヒンドゥープッシュアップ', sub:'腰を引いて胸を滑らせ前へ・胸、肩', count:10, unit:'回', metro:2.5, dur:25 },
+      { name:'トゥタッチクランチ', sub:'脚を上げて手で足先にタッチ・腹直筋', count:10, unit:'回', metro:2, dur:20 },
+      { name:'ヒールアップスクワット', sub:'かかとを上げたままスクワット・太もも前、お尻', count:10, unit:'回', metro:2, dur:20 },
+      { name:'腕立て＋ダウンドッグ', sub:'腕立て後にお尻を高く・胸、肩、体幹', count:10, unit:'回', metro:2.5, dur:25 },
+      { name:'ツイストシットアップ', sub:'起き上がりながら肘を反対の膝へ・左右合計10回・腹直筋、腹斜筋', count:10, unit:'回', metro:2, dur:20 },
       { name:'スクワット＋ニーアップ', sub:'立ち上がって片膝を上げる・左右合計10回・太もも、お尻、腹筋', count:10, unit:'回', metro:3, dur:30 },
     ]
   },
@@ -840,6 +878,7 @@ function updateTotalRoundDisplay() {
 }
 
 let running = false, timer = null, countdownTimer = null;
+let runGen = 0, resetGen = 0, pendingAdvance = null; // 一時停止/リセット後に古いタイマーが動かないようにする
 let timeLeft = 0, curRound = 1, curEx = 0, isRest = false, startTimestamp = null;
 let pulseSet = 0, isPulseRest = false;
 
@@ -954,7 +993,7 @@ function buildList() {
     dots.appendChild(dot);
   });
   const ex0 = EXERCISES[0];
-  document.getElementById('currentExNum').textContent   = `EXERCISE 01 / 0${EXERCISES.length}`;
+  document.getElementById('currentExNum').textContent   = `EXERCISE 01 / ${String(EXERCISES.length).padStart(2,'0')}`;
   document.getElementById('currentExName').innerHTML  = ex0.name.replace(/\n/g, '<br>');
   document.getElementById('currentExSub').textContent   = ex0.sub;
   document.getElementById('currentExCount').textContent = ex0.count;
@@ -981,7 +1020,7 @@ function jumpToEx(i) {
 
 function updateCurrentEx() {
   const ex = EXERCISES[curEx];
-  document.getElementById('currentExNum').textContent   = `EXERCISE ${String(curEx+1).padStart(2,'0')} / 0${EXERCISES.length}`;
+  document.getElementById('currentExNum').textContent   = `EXERCISE ${String(curEx+1).padStart(2,'0')} / ${String(EXERCISES.length).padStart(2,'0')}`;
   document.getElementById('currentExName').innerHTML  = ex.name.replace(/\n/g, '<br>');
   document.getElementById('currentExSub').textContent   = ex.sub;
   if (ex.sets) {
@@ -1148,9 +1187,11 @@ function scheduleMetro() {
     playWhistleAt(metroNextTime);
     const schedTime = metroNextTime;
     const capturedCurEx = curEx;
+    const capturedGen = runGen, capturedReset = resetGen;
     setTimeout(() => {
       if (!running) return;
       if (curEx !== capturedCurEx) return;
+      if (capturedGen !== runGen || capturedReset !== resetGen) return;
       metroRepCount--;
       const numEl = document.getElementById('timerNum');
       const ex = EXERCISES[curEx];
@@ -1169,8 +1210,6 @@ function scheduleMetro() {
           ex.name.includes('ブルガリアンスクワット') ||
           ex.name.includes('スプリットスクワット') ||
           ex.name.includes('スタッガード腕立て') ||
-          ex.name.includes('バックランジ') ||
-          ex.name.includes('サイドランジ') ||
           ex.name.includes('ピストルスクワット') ||
           ex.name.includes('コサックスクワット') ||
           ex.name.includes('ウッドチョッパー') ||
@@ -1199,7 +1238,7 @@ function scheduleMetro() {
         playEndBeep(0);
         numEl.textContent = 0;
         setRing(0, 'endcount');
-        setTimeout(() => {
+        const advance = () => {
           curEx++;
           if (curEx >= EXERCISES.length) {
             if (curRound < TOTAL_ROUNDS) {
@@ -1227,6 +1266,11 @@ function scheduleMetro() {
               showComplete();
             }
           } else { showNextInterval(() => { updateCurrentEx(); startEx(); }); }
+        };
+        setTimeout(() => {
+          if (capturedReset !== resetGen) return;
+          if (!running) { pendingAdvance = advance; return; }
+          advance();
         }, metroIntervalSec * 1000);
       }
     }, Math.max(0, (schedTime - audioCtx.currentTime) * 1000));
@@ -1261,15 +1305,17 @@ function stopMetro() {
 // ── スタート前カウントダウン（3・2・1・GO）──
 function runStartCountdown(cb) {
   if (audioCtx.state !== 'running') audioCtx.resume().catch(()=>{});
+  const g = runGen;
   let n = 3;
   document.getElementById('timerNum').textContent  = n;
   document.getElementById('timerLabel').textContent = 'GET READY';
   setRing(1,'exercise');
   playStartBeep(n);
   countdownTimer = setInterval(() => {
+    if (g !== runGen || !running) { clearInterval(countdownTimer); return; }
     n--;
     if (n > 0) { document.getElementById('timerNum').textContent = n; playStartBeep(n); }
-    else { document.getElementById('timerNum').textContent = 'GO'; playStartBeep(0); clearInterval(countdownTimer); setTimeout(cb, 600); }
+    else { document.getElementById('timerNum').textContent = 'GO'; playStartBeep(0); clearInterval(countdownTimer); setTimeout(() => { if (g === runGen && running) cb(); }, 600); }
   }, 1000);
 }
 
@@ -1414,6 +1460,10 @@ function showNextInterval(cb) {
   const labelEl = document.getElementById('timerLabel');
   const nextEx = EXERCISES[curEx];
   let count = week.intervalSec || 5;
+  const g = runGen;
+  // 休憩中に一時停止→再開しても正しく始まるよう、次の種目の状態を先に用意
+  timeLeft = nextEx.sets ? nextEx.setDur : nextEx.dur;
+  metroRepCount = nextEx.count; pulseSet = 0; isPulseRest = false;
   numEl.textContent = count;
   labelEl.textContent = 'NEXT';
   setRing(1, 'rest');
@@ -1432,10 +1482,11 @@ function showNextInterval(cb) {
     document.getElementById('currentExCount').style.fontWeight = '';
     document.getElementById('currentExUnit').textContent  = nextEx.unit;
   }
-  document.getElementById('currentExNum').textContent   = `NEXT: EXERCISE ${String(curEx+1).padStart(2,'0')} / 0${EXERCISES.length}`;
+  document.getElementById('currentExNum').textContent   = `NEXT: EXERCISE ${String(curEx+1).padStart(2,'0')} / ${String(EXERCISES.length).padStart(2,'0')}`;
   playStartBeep(count);
 
   const intervalTimer = setInterval(() => {
+    if (g !== runGen || !running) { clearInterval(intervalTimer); return; }
     count--;
     if (count > 0) {
       numEl.textContent = count;
@@ -1444,7 +1495,7 @@ function showNextInterval(cb) {
       numEl.textContent = 'GO';
       playStartBeep(0);
       clearInterval(intervalTimer);
-      setTimeout(cb, 800);
+      setTimeout(() => { if (g === runGen && running) cb(); }, 800);
     }
   }, 1000);
 }
@@ -1547,9 +1598,15 @@ function toggleStart() {
     } else {
       // ポーズ後再開：残り秒数からそのまま再開
       const ex = EXERCISES[curEx];
-      if (!isRest && ex && ex.metro) {
+      if (pendingAdvance) {
+        const f = pendingAdvance; pendingAdvance = null; f();
+      } else if (!isRest && ex && ex.metro) {
         // 回数制：残り回数からmetroを再起動（0以下・上限超えは安全側に補正）
         const rem = (metroRepCount > 0 && metroRepCount <= ex.count) ? metroRepCount : ex.count;
+        updateCurrentEx();
+        document.getElementById('timerNum').textContent   = rem;
+        document.getElementById('timerLabel').textContent = 'REPS';
+        setRing(rem / ex.count, 'exercise');
         startMetro(ex.metro, rem);
       } else {
         // 秒数制・パルス：tickを再起動
@@ -1558,6 +1615,7 @@ function toggleStart() {
     }
   } else {
     running = false;
+    runGen++;
     clearInterval(timer); clearInterval(countdownTimer);
     stopMetro();
     releaseWakeLock();
@@ -1566,6 +1624,7 @@ function toggleStart() {
 }
 
 function resetAll() {
+  runGen++; resetGen++; pendingAdvance = null; metroRepCount = 0;
   clearInterval(timer); clearInterval(countdownTimer);
   stopMetro();
   releaseWakeLock();
