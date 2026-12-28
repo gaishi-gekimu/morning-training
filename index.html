@@ -79,7 +79,7 @@ body { font-family:'Noto Sans JP',sans-serif; background:var(--bg); color:var(--
 .drawer-past-label { margin-top:12px; text-align:center; font-size:11px; color:var(--muted); letter-spacing:1px; padding:8px; border:1px solid var(--border); border-radius:3px; }
 
 /* ── メインUI ── */
-.ui-wrap { position:relative; z-index:10; width:100%; max-width:480px; min-height:100vh; display:flex; flex-direction:column; padding:24px 20px; gap:14px; }
+.ui-wrap { position:relative; z-index:10; width:100%; max-width:480px; height:100vh; height:100dvh; overflow:hidden; display:flex; flex-direction:column; padding:24px 20px; gap:14px; }
 .top-bar { display:flex; justify-content:space-between; align-items:center; }
 .week-badge { font-family:'Bebas Neue',sans-serif; font-size:13px; letter-spacing:3px; color:var(--accent); border:1px solid var(--accent); padding:4px 12px; border-radius:2px; }
 .round-display { font-family:'Bebas Neue',sans-serif; font-size:13px; letter-spacing:2px; color:var(--muted); }
@@ -127,7 +127,7 @@ body { font-family:'Noto Sans JP',sans-serif; background:var(--bg); color:var(--
 @keyframes dotPulse { 0%,100%{opacity:.5} 50%{opacity:1} }
 
 /* 種目リスト */
-.exercise-list { display:flex; flex-direction:column; gap:8px; }
+.exercise-list { display:flex; flex-direction:column; gap:8px; flex:1; min-height:0; overflow-y:auto; position:relative; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; padding-bottom:6px; }
 .ex-item { background:var(--card); border:1px solid var(--border); border-radius:4px; padding:10px 14px; display:flex; align-items:center; gap:12px; transition:all .3s; }
 .ex-item.done { opacity:.35; border-color:transparent; }
 .ex-item.done .ex-item-num { background:rgba(255,255,255,.1); color:var(--muted); }
@@ -139,7 +139,7 @@ body { font-family:'Noto Sans JP',sans-serif; background:var(--bg); color:var(--
 .checkmark { font-size:14px; color:var(--accent); }
 
 /* コントロール */
-.controls { display:flex; gap:10px; margin-top:auto; padding-top:6px; }
+.controls { display:flex; gap:10px; flex-shrink:0; }
 .btn { flex:1; padding:14px; font-family:'Bebas Neue',sans-serif; font-size:16px; letter-spacing:3px; border:none; border-radius:4px; cursor:pointer; transition:all .2s; }
 .btn-start { background:var(--accent); color:white; }
 .btn-start:hover { background:#ff5547; }
@@ -320,6 +320,11 @@ body { font-family:'Noto Sans JP',sans-serif; background:var(--bg); color:var(--
     </div>
   </div>
 
+  <div class="controls">
+    <button class="btn btn-start" id="startBtn" onclick="toggleStart()">START</button>
+    <button class="btn btn-reset" onclick="resetAll()">↺</button>
+  </div>
+
   <div class="timer-section">
     <div class="timer-ring-wrap">
       <svg width="130" height="130" viewBox="0 0 130 130">
@@ -358,10 +363,6 @@ body { font-family:'Noto Sans JP',sans-serif; background:var(--bg); color:var(--
 
   <div class="exercise-list" id="exerciseList"></div>
 
-  <div class="controls">
-    <button class="btn btn-start" id="startBtn" onclick="toggleStart()">START</button>
-    <button class="btn btn-reset" onclick="resetAll()">↺</button>
-  </div>
   <div id="mainYoutubeLink" style="text-align:center;margin-top:6px;display:none;">
     <a id="mainYoutubeLinkBtn" href="#" target="_blank" style="font-family:'Noto Sans JP',sans-serif;font-size:11px;color:rgba(255,255,255,0.4);text-decoration:underline;">このメニューのやり方はこちら</a>
   </div>
@@ -998,9 +999,9 @@ function buildList() {
   document.getElementById('currentExSub').textContent   = ex0.sub;
   document.getElementById('currentExCount').textContent = ex0.count;
   document.getElementById('currentExUnit').textContent  = ex0.unit;
+  const _l = document.getElementById('exerciseList'); if (_l) _l.scrollTop = 0;
 }
 
-// 種目リストをタップして、その種目から開始（停止中・開始前のみ）
 function jumpToEx(i) {
   if (running || isRest) return;
   stopMetro();
@@ -1044,6 +1045,10 @@ function updateCurrentEx() {
     if (i < curEx) { item.classList.add('done'); dot.classList.add('done'); document.getElementById(`check${i}`).textContent='✓'; }
     else if (i === curEx) { item.classList.add('active'); dot.classList.add('active'); }
   });
+  // いまの種目が見える位置へ自動スクロール（1つ前の種目が少し見える位置）
+  const list = document.getElementById('exerciseList');
+  const act  = document.getElementById(`exItem${curEx}`);
+  if (list && act) list.scrollTo({ top: Math.max(0, act.offsetTop - act.offsetHeight - 8), behavior: 'smooth' });
 }
 
 function setRing(ratio, mode) {
