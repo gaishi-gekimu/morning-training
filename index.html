@@ -184,6 +184,14 @@ body { font-family:'Noto Sans JP',sans-serif; background:var(--bg); color:var(--
 .walk-total { text-align:center; font-size:12px; color:var(--muted); padding:8px 0 6px; }
 .walk-total b { color:var(--accent2); font-family:'Bebas Neue',sans-serif; font-size:16px; letter-spacing:1px; font-weight:400; }
 .walk-guide { text-align:center; font-size:11px; color:rgba(255,255,255,.3); line-height:1.6; }
+/* ── 腕立て検証タイマー ── */
+.t-results { background:var(--card); border:1px solid var(--border); border-radius:4px; padding:6px 14px; display:none; }
+.t-res { display:flex; align-items:center; gap:8px; font-size:13px; }
+.t-res b { font-family:'Bebas Neue',sans-serif; font-size:26px; letter-spacing:1px; min-width:34px; text-align:right; }
+.t-drop { font-size:11px; color:var(--accent2); }
+.t-limit { display:none; width:100%; padding:22px 0; font-size:22px; letter-spacing:4px; }
+.t-summary { text-align:center; font-size:13px; font-weight:700; color:var(--accent2); min-height:18px; }
+.t-prev { text-align:center; font-size:11px; color:var(--muted); min-height:16px; }
 
 /* 完了画面 */
 .complete-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.92); z-index:150; flex-direction:column; align-items:center; justify-content:center; gap:16px; text-align:center; }
@@ -230,6 +238,14 @@ body { font-family:'Noto Sans JP',sans-serif; background:var(--bg); color:var(--
     <div class="dm-body">
       <div class="dm-title">JAPANESE WALKING</div>
       <div class="dm-sub">ジャパニーズウォーキング用タイマー</div>
+    </div>
+    <div class="dm-arrow">›</div>
+  </div>
+  <div class="drawer-mode-btn" onclick="openTest()">
+    <div class="dm-icon">📊</div>
+    <div class="dm-body">
+      <div class="dm-title">PUSH-UP TEST</div>
+      <div class="dm-sub">腕立て検証タイマー（3セットの落ち幅を測る）</div>
     </div>
     <div class="dm-arrow">›</div>
   </div>
@@ -308,6 +324,65 @@ body { font-family:'Noto Sans JP',sans-serif; background:var(--bg); color:var(--
       <button class="btn btn-reset" onclick="walkReset()">↺</button>
     </div>
     <div class="walk-guide">目安：3分速歩＋3分ゆっくり歩き × 5セット（30分）を週4日以上<br>🔔 音が鳴らない場合はサイレントモードを解除してください</div>
+  </div>
+</div>
+
+<!-- 腕立て検証タイマー（週メニューとは別画面） -->
+<div class="walk-screen" id="testScreen">
+  <div class="walk-wrap">
+    <div class="walk-top">
+      <button class="walk-back" onclick="closeTest()" aria-label="筋トレに戻る">←</button>
+      <div class="week-badge">PUSH-UP TEST</div>
+    </div>
+    <div class="timer-section">
+      <div class="walk-ring-wrap">
+        <svg width="190" height="190" viewBox="0 0 190 190">
+          <circle class="ring-bg" cx="95" cy="95" r="82" fill="none" stroke-width="8"/>
+          <circle id="tRing" class="ring-fg" cx="95" cy="95" r="82" fill="none" stroke-width="8"
+            stroke-dasharray="515.22" stroke-dashoffset="0"/>
+        </svg>
+        <div class="timer-center">
+          <div class="timer-num walk-num" id="tNum">—</div>
+          <div class="timer-label" id="tLabel">READY</div>
+        </div>
+      </div>
+    </div>
+    <div class="walk-next" id="tInfo"></div>
+    <button class="btn btn-start t-limit" id="tLimitBtn" onclick="tLimit()">限界！</button>
+    <div class="walk-settings" id="tSettings">
+      <div class="walk-row">
+        <div class="walk-row-label">セット数</div>
+        <div class="walk-stepper">
+          <button class="walk-step-btn" onclick="tAdj('sets',-1)">－</button>
+          <div class="walk-step-val"><span id="tValSets">3</span><small>set</small></div>
+          <button class="walk-step-btn" onclick="tAdj('sets',1)">＋</button>
+        </div>
+      </div>
+      <div class="walk-row">
+        <div class="walk-row-label">テンポ<div class="walk-row-hint">音1回＝腕立て1回</div></div>
+        <div class="walk-stepper">
+          <button class="walk-step-btn" onclick="tAdj('tempo',-1)">－</button>
+          <div class="walk-step-val"><span id="tValTempo">3</span><small>秒</small></div>
+          <button class="walk-step-btn" onclick="tAdj('tempo',1)">＋</button>
+        </div>
+      </div>
+      <div class="walk-row">
+        <div class="walk-row-label">セット間の休憩</div>
+        <div class="walk-stepper">
+          <button class="walk-step-btn" onclick="tAdj('rest',-15)">－</button>
+          <div class="walk-step-val"><span id="tValRest">60</span><small>秒</small></div>
+          <button class="walk-step-btn" onclick="tAdj('rest',15)">＋</button>
+        </div>
+      </div>
+    </div>
+    <div class="t-results" id="tResults"></div>
+    <div class="t-summary" id="tSummary"></div>
+    <div class="controls">
+      <button class="btn btn-start" id="tStartBtn" onclick="tStart()">START</button>
+      <button class="btn btn-reset" onclick="tReset()">↺</button>
+    </div>
+    <div class="t-prev" id="tPrev"></div>
+    <div class="walk-guide">限界までやって、できなくなったら「限界！」を押す<br>音が鳴った回数が、そのセットの回数になります（あとで±で直せます）<br>🔔 音が鳴らない場合はサイレントモードを解除してください</div>
   </div>
 </div>
 
@@ -861,6 +936,20 @@ const ALL_WEEKS = [
       { name:'スクワット＋ニーアップ', sub:'立ち上がって片膝を上げる・左右合計10回・太もも、お尻、腹筋', count:10, unit:'回', metro:3, dur:30 },
     ]
   },
+  {
+    week: 33,
+    theme: '疲れない体づくり 1日4分',
+    rounds: 1,
+    intervalSec: 10,
+    exercises: [
+      { name:'8カウント・ボディビルダー',     sub:'しゃがむ→足を引く→腕立て→足を開閉→立つ・全身の持久力', count:5,  unit:'回', metro:4, dur:20 },
+      { name:'ダイブボンバー・プッシュアップ', sub:'頭から滑り込むように下ろして逆の軌道で戻る・胸、肩、体幹', count:5,  unit:'回', metro:4, dur:20 },
+      { name:'ワンレッグ・スクワット',         sub:'片足でしゃがんで立つ・左右8回ずつ・太もも、お尻、バランス', count:16, unit:'回', metro:3, dur:48 },
+      { name:'インボード・アウトボード',       sub:'足先で円を描く・内回り5回→外回り5回・下腹部、股関節',   count:10, unit:'回', metro:2, dur:20 },
+      { name:'スーパーマン対角キープ',         sub:'対角の手足を伸ばして3秒静止・左右5回ずつ・背中、お尻、体幹', count:10, unit:'回', metro:4, dur:40 },
+      { name:'8カウント＋腕立て複合セット',    sub:'8カウント5回→腕立て5回・全身の総仕上げ',               count:10, unit:'回', metro:4, lateMetro:2, dur:30 },
+    ]
+  },
 ];
 const REST_DUR = 30;
 
@@ -1215,6 +1304,10 @@ function scheduleMetro() {
           ex.name.includes('ブルガリアンスクワット') ||
           ex.name.includes('スプリットスクワット') ||
           ex.name.includes('スタッガード腕立て') ||
+          ex.name.includes('ワンレッグ・スクワット') ||
+          ex.name.includes('インボード・アウトボード') ||
+          ex.name.includes('スーパーマン対角キープ') ||
+          ex.name.includes('8カウント＋腕立て複合') ||
           ex.name.includes('ピストルスクワット') ||
           ex.name.includes('コサックスクワット') ||
           ex.name.includes('ウッドチョッパー') ||
@@ -1897,6 +1990,181 @@ function closeWalk(force) {
 
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && walkRunning) {
+    requestWakeLock();
+    if (audioCtx.state !== 'running') audioCtx.resume().catch(()=>{});
+  }
+});
+
+// ── 腕立て検証タイマー ──
+const T_CFG = { sets:3, tempo:3, rest:60 };
+const T_LOG_KEY = 'pushupTestLog';
+let tPhase = 'idle', tSet = 0, tCount = 0, tTimerId = null, tNextBeep = 0, tPhaseEnd = 0, tLastSec = -1;
+let tRes = [], tOpen = false, tSaved = false;
+const tEl = id => document.getElementById(id);
+
+function tLoadLog() { try { return JSON.parse(localStorage.getItem(T_LOG_KEY) || '[]'); } catch(e) { return []; } }
+function tSaveLog() {
+  try {
+    const log = tLoadLog();
+    const d = new Date();
+    const entry = { date: `${d.getMonth()+1}/${d.getDate()}`, reps: tRes.slice() };
+    if (tSaved && log.length) log[log.length-1] = entry; else { log.push(entry); tSaved = true; }
+    localStorage.setItem(T_LOG_KEY, JSON.stringify(log.slice(-20)));
+  } catch(e) {}
+}
+function tRing(ratio) { tEl('tRing').style.strokeDashoffset = 515.22 * (1 - Math.max(0, Math.min(1, ratio))); }
+function tPulse() { const n = tEl('tNum'); n.classList.remove('pulse'); void n.offsetWidth; n.classList.add('pulse'); }
+
+function tRender() {
+  tEl('tValSets').textContent  = T_CFG.sets;
+  tEl('tValTempo').textContent = T_CFG.tempo;
+  tEl('tValRest').textContent  = T_CFG.rest;
+  tEl('tSettings').classList.toggle('hidden', tPhase !== 'idle');
+  tEl('tLimitBtn').style.display = tPhase === 'set' ? 'block' : 'none';
+  const sb = tEl('tStartBtn');
+  sb.textContent = tPhase === 'idle' ? 'START' : (tPhase === 'done' ? 'もう一度' : 'RUNNING');
+  sb.disabled = !(tPhase === 'idle' || tPhase === 'done');
+  // 結果
+  const box = tEl('tResults');
+  let h = '';
+  tRes.forEach((r, i) => {
+    let drop = '';
+    if (i > 0 && tRes[0] > 0) {
+      const df = r - tRes[0];
+      drop = `<span class="t-drop">${df >= 0 ? '+' : ''}${df}（${Math.round(df / tRes[0] * 100)}%）</span>`;
+    }
+    const adj = tPhase === 'done'
+      ? `<button class="walk-step-btn" onclick="tAdjRes(${i},-1)">−</button><button class="walk-step-btn" onclick="tAdjRes(${i},1)">＋</button>` : '';
+    h += `<div class="walk-row"><div class="walk-row-label">${i+1}セット目</div><div class="t-res">${adj}<b>${r}</b>回 ${drop}</div></div>`;
+  });
+  box.innerHTML = h;
+  box.style.display = tRes.length ? 'block' : 'none';
+  let sum = '';
+  if (tPhase === 'done' && tRes.length > 1 && tRes[0] > 0) {
+    const df = tRes[tRes.length-1] - tRes[0];
+    sum = `1セット目 → ${tRes.length}セット目： ${df >= 0 ? '+' : ''}${df}回（${Math.round(df / tRes[0] * 100)}%）`;
+  }
+  tEl('tSummary').textContent = sum;
+  // 前回の記録
+  const log = tLoadLog();
+  const prev = tSaved ? log[log.length-2] : log[log.length-1];
+  tEl('tPrev').textContent = prev ? `前回 ${prev.date}： ${prev.reps.join(' → ')} 回` : '';
+}
+
+function tIdleView() {
+  tEl('tNum').textContent = '—';
+  tEl('tLabel').textContent = 'READY';
+  tEl('tInfo').textContent = `${T_CFG.sets}セット ／ ${T_CFG.tempo}秒に1回 ／ 休憩${T_CFG.rest}秒`;
+  tRing(1);
+  tRender();
+}
+
+function tAdj(key, delta) {
+  const lim = { sets:[1,6], tempo:[1,6], rest:[15,180] }[key];
+  T_CFG[key] = Math.max(lim[0], Math.min(lim[1], T_CFG[key] + delta));
+  tIdleView();
+}
+function tAdjRes(i, delta) {
+  tRes[i] = Math.max(0, tRes[i] + delta);
+  tSaveLog(); tRender();
+}
+
+function tStart() {
+  if (audioCtx.state !== 'running') audioCtx.resume().catch(()=>{});
+  if (tPhase !== 'idle' && tPhase !== 'done') return;
+  tRes = []; tSaved = false; tSet = 0; tCount = 0;
+  tPhase = 'count'; tPhaseEnd = Date.now() + 3000; tLastSec = -1;
+  tEl('tLabel').textContent = 'GET READY';
+  tEl('tInfo').textContent = `SET 1 / ${T_CFG.sets}`;
+  requestWakeLock();
+  clearInterval(tTimerId);
+  tTimerId = setInterval(tTick, 50);
+  tRender(); tTick();
+}
+
+function tBeginSet() {
+  tPhase = 'set'; tCount = 0;
+  tNextBeep = Date.now() + T_CFG.tempo * 1000;
+  tEl('tNum').textContent = 0;
+  tEl('tLabel').textContent = 'REPS';
+  tEl('tInfo').textContent = `SET ${tSet+1} / ${T_CFG.sets} ／ 限界まで！`;
+  playStartBeep(0);
+  tRender();
+}
+
+function tTick() {
+  const now = Date.now();
+  if (tPhase === 'count' || tPhase === 'rest') {
+    const remainMs = tPhaseEnd - now;
+    const sec = Math.ceil(remainMs / 1000);
+    const total = tPhase === 'count' ? 3000 : T_CFG.rest * 1000;
+    tRing(remainMs / total);
+    if (remainMs <= 0) { tBeginSet(); return; }
+    if (sec !== tLastSec) {
+      tLastSec = sec;
+      tEl('tNum').textContent = sec;
+      if (sec <= 3) { playStartBeep(sec); tPulse(); }
+    }
+  } else if (tPhase === 'set') {
+    if (now >= tNextBeep) {
+      tCount++;
+      tNextBeep += T_CFG.tempo * 1000;
+      beep({ freq:880, dur:0.12, gain:1.0 });
+      tEl('tNum').textContent = tCount;
+      tPulse();
+    }
+    tRing((tNextBeep - now) / (T_CFG.tempo * 1000));
+  }
+}
+
+function tLimit() {
+  if (tPhase !== 'set') return;
+  tRes[tSet] = tCount;
+  tSet++;
+  if (tSet >= T_CFG.sets) { tFinish(); return; }
+  tPhase = 'rest'; tPhaseEnd = Date.now() + T_CFG.rest * 1000; tLastSec = -1;
+  tEl('tLabel').textContent = 'REST';
+  tEl('tInfo').textContent = `次は ${tSet+1} / ${T_CFG.sets} セット目`;
+  tRender(); tTick();
+}
+
+function tFinish() {
+  clearInterval(tTimerId); tTimerId = null;
+  releaseWakeLock();
+  tPhase = 'done';
+  tSaveLog();
+  tEl('tNum').textContent = 'DONE';
+  tEl('tLabel').textContent = 'RESULT';
+  tEl('tInfo').textContent = '';
+  tRing(1);
+  playFinale();
+  tRender();
+}
+
+function tReset() {
+  clearInterval(tTimerId); tTimerId = null;
+  if (tPhase !== 'idle') releaseWakeLock();
+  tPhase = 'idle'; tRes = []; tSaved = false; tSet = 0; tCount = 0; tLastSec = -1;
+  tIdleView();
+}
+
+function openTest() {
+  if (running) toggleStart();
+  if (document.getElementById('drawer').classList.contains('open')) toggleDrawer();
+  tEl('testScreen').classList.add('visible');
+  tOpen = true;
+  if (tPhase === 'idle') tIdleView(); else tRender();
+}
+
+function closeTest(force) {
+  if (!force && (tPhase === 'count' || tPhase === 'set' || tPhase === 'rest') && !confirm('検証を中断して戻りますか？')) return;
+  tReset();
+  tEl('testScreen').classList.remove('visible');
+  tOpen = false;
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && tOpen && tPhase !== 'idle' && tPhase !== 'done') {
     requestWakeLock();
     if (audioCtx.state !== 'running') audioCtx.resume().catch(()=>{});
   }
