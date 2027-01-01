@@ -2012,7 +2012,7 @@ function tSaveLog() {
     localStorage.setItem(T_LOG_KEY, JSON.stringify(log.slice(-20)));
   } catch(e) {}
 }
-function tRing(ratio) { tEl('tRing').style.strokeDashoffset = 515.22 * (1 - Math.max(0, Math.min(1, ratio))); }
+function tRing(ratio) { const r = tEl('tRing'); r.style.transition = 'none'; r.style.strokeDashoffset = 515.22 * (1 - Math.max(0, Math.min(1, ratio))); }
 function tPulse() { const n = tEl('tNum'); n.classList.remove('pulse'); void n.offsetWidth; n.classList.add('pulse'); }
 
 function tRender() {
@@ -2086,6 +2086,7 @@ function tBeginSet() {
   tPhase = 'set'; tCount = 0;
   tNextBeep = Date.now() + T_CFG.tempo * 1000;
   tEl('tNum').textContent = 0;
+  tRing(0);
   tEl('tLabel').textContent = 'REPS';
   tEl('tInfo').textContent = `SET ${tSet+1} / ${T_CFG.sets} ／ 限界まで！`;
   playStartBeep(0);
@@ -2113,7 +2114,8 @@ function tTick() {
       tEl('tNum').textContent = tCount;
       tPulse();
     }
-    tRing((tNextBeep - now) / (T_CFG.tempo * 1000));
+    // 腕立て1回（音1回）でリングがちょうど1周する
+    tRing(1 - (tNextBeep - now) / (T_CFG.tempo * 1000));
   }
 }
 
