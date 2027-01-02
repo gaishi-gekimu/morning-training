@@ -2039,7 +2039,7 @@ function tRender() {
   if (tPhase === 'done' && tRes.length > 1 && tRes[0] > 0) {
     const last = tRes[tRes.length-1];
     const remain = Math.round(last / tRes[0] * 100);
-    sum = `${tRes[0]}回 → ${last}回： 残った${remain}%`;
+    sum = `${tRes[0]}回 → ${last}回： ${remain}%`;
   }
   tEl('tSummary').textContent = sum;
   // 前回の記録
