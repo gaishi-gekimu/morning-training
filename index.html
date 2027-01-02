@@ -191,6 +191,7 @@ body { font-family:'Noto Sans JP',sans-serif; background:var(--bg); color:var(--
 .t-drop { font-size:11px; color:var(--accent2); }
 .t-limit { display:none; width:100%; padding:22px 0; font-size:22px; letter-spacing:4px; }
 .t-summary { text-align:center; font-size:13px; font-weight:700; color:var(--accent2); min-height:18px; }
+.t-rank { display:none; margin:0 auto; padding:8px 26px; border-radius:22px; font-size:20px; font-weight:900; letter-spacing:2px; }
 .t-prev { text-align:center; font-size:11px; color:var(--muted); min-height:16px; }
 
 /* 完了画面 */
@@ -377,6 +378,7 @@ body { font-family:'Noto Sans JP',sans-serif; background:var(--bg); color:var(--
     </div>
     <div class="t-results" id="tResults"></div>
     <div class="t-summary" id="tSummary"></div>
+    <div class="t-rank" id="tRank"></div>
     <div class="controls">
       <button class="btn btn-start" id="tStartBtn" onclick="tStart()">START</button>
       <button class="btn btn-reset" onclick="tReset()">↺</button>
@@ -1026,9 +1028,9 @@ function buildDrawer() {
       </div>
       <div class="week-body ${isCur?'open':''}">
         <div class="week-body-inner">
-          <div class="week-theme-tag">THEME : ${w.theme}</div>
-          ${rows}
           ${actionHtml}
+          <div class="week-theme-tag" style="margin-top:12px;">THEME : ${w.theme}</div>
+          ${rows}
         </div>
       </div>`;
     list.appendChild(div);
@@ -2042,6 +2044,16 @@ function tRender() {
     sum = `${tRes[0]}回 → ${last}回： ${remain}%`;
   }
   tEl('tSummary').textContent = sum;
+  // 残った割合でランク判定
+  const rk = tEl('tRank');
+  if (tPhase === 'done' && tRes.length > 1 && tRes[0] > 0) {
+    const pct = Math.round(tRes[tRes.length-1] / tRes[0] * 100);
+    const lv = pct >= 70 ? ['すごい', '#e53935', '#fff']
+             : pct >= 50 ? ['普通より上', '#fb8c00', '#fff']
+             : pct >= 35 ? ['普通', '#fdd835', '#111']
+             :             ['弱い', '#78909c', '#fff'];
+    rk.textContent = lv[0]; rk.style.background = lv[1]; rk.style.color = lv[2]; rk.style.display = 'block';
+  } else { rk.style.display = 'none'; }
   // 前回の記録
   const log = tLoadLog();
   const prev = tSaved ? log[log.length-2] : log[log.length-1];
