@@ -957,7 +957,10 @@ const REST_DUR = 30;
 
 // URLパラメータ ?week=XX でweek番号指定
 const _urlWeek = parseInt(new URLSearchParams(location.search).get('week'));
-const _urlWeekIdx = isNaN(_urlWeek) ? -1 : ALL_WEEKS.findIndex(w => w.week === _urlWeek);
+// 同じWEEK番号が複数ある場合は &part=N（上から数えてN番目。省略時は1番目）で選ぶ
+const _urlPart = Math.max(1, parseInt(new URLSearchParams(location.search).get('part')) || 1);
+const _urlWeekIdxs = isNaN(_urlWeek) ? [] : ALL_WEEKS.map((w, i) => w.week === _urlWeek ? i : -1).filter(i => i >= 0);
+const _urlWeekIdx = _urlWeekIdxs.length ? _urlWeekIdxs[Math.min(_urlPart, _urlWeekIdxs.length) - 1] : -1;
 let currentWeekIdx = _urlWeekIdx >= 0 ? _urlWeekIdx : ALL_WEEKS.length - 1;
 let EXERCISES = ALL_WEEKS[currentWeekIdx].exercises;
 let TOTAL_ROUNDS = ALL_WEEKS[currentWeekIdx].rounds || 2;
@@ -2188,6 +2191,8 @@ updateTotalRoundDisplay();
 updateMainYoutubeLink();
 buildList();
 buildDrawer();
+// ?test=1 で腕立て検証タイマーを直接開く
+if (new URLSearchParams(location.search).get('test')) openTest();
 </script>
 </body>
 </html>
