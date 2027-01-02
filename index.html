@@ -2028,11 +2028,7 @@ function tRender() {
   const box = tEl('tResults');
   let h = '';
   tRes.forEach((r, i) => {
-    let drop = '';
-    if (i > 0 && tRes[0] > 0) {
-      const df = r - tRes[0];
-      drop = `<span class="t-drop">${df >= 0 ? '+' : ''}${df}（${Math.round(df / tRes[0] * 100)}%）</span>`;
-    }
+    const drop = '';
     const adj = tPhase === 'done'
       ? `<button class="walk-step-btn" onclick="tAdjRes(${i},-1)">−</button><button class="walk-step-btn" onclick="tAdjRes(${i},1)">＋</button>` : '';
     h += `<div class="walk-row"><div class="walk-row-label">${i+1}セット目</div><div class="t-res">${adj}<b>${r}</b>回 ${drop}</div></div>`;
@@ -2041,8 +2037,9 @@ function tRender() {
   box.style.display = tRes.length ? 'block' : 'none';
   let sum = '';
   if (tPhase === 'done' && tRes.length > 1 && tRes[0] > 0) {
-    const df = tRes[tRes.length-1] - tRes[0];
-    sum = `1セット目 → ${tRes.length}セット目： ${df >= 0 ? '+' : ''}${df}回（${Math.round(df / tRes[0] * 100)}%）`;
+    const last = tRes[tRes.length-1];
+    const remain = Math.round(last / tRes[0] * 100);
+    sum = `${tRes[0]}回 → ${last}回： 残った${remain}%`;
   }
   tEl('tSummary').textContent = sum;
   // 前回の記録
